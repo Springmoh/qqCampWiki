@@ -1,5 +1,108 @@
 # Changelog
 
+## v2.0.8 - 2026-11-29
+
+A clean-up release.
+
+- Added: the players' tutorial video has a Mandarin voice-over that explains
+  each step as it happens, made on the computer itself (CosyVoice2, nothing
+  sent anywhere), and cheerful background music ("Carefree" by Kevin
+  MacLeod, CC BY 4.0, credited on the last card) that turns down while the
+  voice speaks.
+- Changed: `README.md` is now a step-by-step guide from cloning the
+  repository to a running camp (and on to the wiki, the tutorial video and
+  the DB editor). The reference it held before (settings, Gradle tasks,
+  tests, how the code is organised, the differences from the Python build)
+  is the wiki's Technical reference page.
+- Added: the tutorial video's tools (`tools/tutorialVideo/`) are in the
+  repository, so a clone can preview and re-make the video;
+  `setupVoice.sh` sets up the voice-over once and `preview.sh` opens the
+  preview.
+- Added: `./gradlew wiki` builds the wiki (`references/WiKi/build.sh`;
+  `-PwikiArgs="--clean --public --serve"` passes its options).
+
+## v2.0.7 - 2026-11-29
+
+A capacity and camp-day release: the server now holds about 3,000
+campers at once on the test laptop (543 before), the floor maps are the
+venue's real plans, and stopping a busy server no longer crashes it.
+
+- Added: 51 more faces to the emoji catalogue (`devConfig/usersInfo.json`,
+  Faces tab), so every common smiling, playful, skeptical, sleepy and upset
+  face can be picked: among them 😗 ☺️ 🥲 🫡 🫠 😑 😶‍🌫️ 😒 😔 🤒 🤢 🥵 🥶 🤯
+  😕 🥺 🥹 😢 😭 😱 😤 😡 🤬. They sit with the other faces, before the
+  costumes and creatures. Campers keep the emoji they have.
+- Added: `systemHealth.json` `server.readConnections` (0 to 32, default 0
+  = off, needs a restart): that many extra read-only database connections,
+  so plain reads (polls, pages, the staff screens) run at the same time on
+  more CPU cores while every write stays on the one main connection. On
+  this laptop, 4 answered about twice as fast near the limit (95% within
+  47 ms instead of 105 ms at 1,912 campers) and let the server use the
+  whole CPU. The start-up banner says when it is on.
+- Changed: the server handles many more campers. The game
+  masters' and event team's screens share one copy of every camper's
+  stage, station and marks, rebuilt only when one of those really changes
+  and read in a few queries for the whole camp instead of several per
+  camper (at 567 campers, 95% of those screens' answers within 0.2 s
+  instead of 3.9 s); balances and sign-in lockouts are still read fresh on
+  every refresh. Every list of stations (the campers' Game Stations poll
+  among them) reads who is at each station in one query instead of one
+  per station. A camper's notification poll no longer counts as a change
+  when there is nothing new to mark as seen. What every page shows is
+  unchanged.
+- Changed: the floor maps are the venue's real floor plans: LG1, LG2, L1,
+  L2, L3 and RF (the roof), made from `assets/floormap/floormap.pdf` by the
+  new `tools/floormapExtractor/extractFloormap.py`. All six have one shape,
+  so a spot lines up across floors, and each has a sharp copy in
+  `assets/floormap/hd/` for zooming in. The old screenshots are gone.
+- Changed: on the Game Stations map, changing floor while zoomed in keeps
+  the zoom and the spot in the middle of the screen, rather than showing
+  the whole new floor.
+- Changed: the stress test matches this version. A phone now fetches only
+  the floor map it shows (and each floor it browses to), and every stage
+  has a **map rush**: every camper opens Game Stations within 3 seconds
+  with nothing cached. Every kind of request (the map rush, a game
+  master's screen...) is now judged on its own response time, not only the
+  overall one, which mostly measured cheap polls. The seeded camp
+  has emoji, stations placed on the maps and three camp days, and the
+  Setup page is forced off in its scratch settings. A preflight checks
+  every request against the build before measuring, and a stage where the
+  load generator, not the server, ran out is reported as such (only when
+  its own event loops lag: a phone waits for each answer, so a slow server
+  also sends fewer requests); a stage now needs 90% of its steady polls
+  sent, not 80% (a healthy stage sends 96-104%; one where answers have
+  piled up, 77-88%). `--read-connections N` tests the server with that
+  many read connections (default: this machine's own setting). Result on
+  this laptop: about 3,000 campers online at once, with 10% headroom (543
+  before the changes below); with `readConnections` 4 the limit is the
+  CPU itself (80%), with it off, the one database connection.
+- Changed: the tutorial video's check-in part now starts with how to check
+  in: NFC first, and QR only for a phone without NFC. Stations put up no
+  QR; the station's Game Master shows it on their phone when asked. The
+  NFC parts come before the QR part.
+- Changed: the wiki's player guide is shorter: the tutorial video comes
+  first, and the check-in steps are one short section.
+- Fixed: stopping the server while it was busy (Ctrl+C, or the stress test
+  ending a stage) could crash the JVM (an `hs_err_pid*.log` beside it). The
+  HTTP servers stopped listening but did not wait for requests already
+  running, so one could still be inside the core when the exit tore it
+  down. The core now refuses new requests once it is stopping (503), waits
+  for the running ones (up to 10 s), and only then closes the database.
+  Nothing was lost before either: every commit was already on disk.
+- Fixed: requests no longer queue on the floor-map settings. Every station
+  in every Game Stations poll looked up its floor map while holding one
+  lock (checking `assetsPath.json` and the map folder on disk and copying
+  the settings each time), tens of thousands of times a second with many
+  campers; the checks now run outside the lock and the settings are
+  shared, not copied. They are still read live: an edit or a new picture
+  shows on the next request.
+- Fixed: a backup on the Setup page no longer leaves `-wal` and `-shm`
+  files beside it. A copy of the live database came out in WAL mode, and
+  every Preview left both behind; backups now use SQLite's ordinary
+  journal, and any pair left from before is folded back into its file
+  (nothing lost; SQLite deletes them only after copying them in) the next
+  time the Setup page lists the backups.
+
 ## v2.0.6 - 2026-11-27
 
 - Added: the console's **Setup** page (`/setup`), for preparing the
@@ -69,9 +172,6 @@
   when the camp server (or another editor) writes, keeps unsaved edits, and
   shows a red note when the open row changes underneath them. The Reload
   button is replaced by a Live indicator (F5 still works).
-- Added: the DB editor warns before edits that can break the running camp
-  (hand-edited balances, Restrict Activity, the danger-sequence and hall-queue
-  tables, check-in rows, tokens, deletes and what they cascade to).
 - Changed: `shortcut/resetDb.sh` and `./run.sh --reset` also delete the DB
   editor's change log.
 
@@ -154,12 +254,6 @@
   the player's page. Scores still count and still show on the console and the
   game master pages.
 
-- Added: a bell icon (at the right of the player tab bar) opens the
-  team's notification history, newest first. A reminder or the Welcome On
-  Board card can be opened again (read-only); a danger or hall notice is
-  listed with when and how it ended, but cannot be opened. A red dot on the
-  bell means something new arrived since it was last opened. How many are
-  listed is `history.limit` in `usersInfo.json` (default 30).
 - Added: the welcome card has a second button, **跳过教程**. **出发吧** now
   starts a short tour of the wallet page: the page dims except one part, a
   card beside it explains it, with "2 / 5", Skip and Next. The steps (which
@@ -223,16 +317,6 @@
   is read live, so it can be changed mid-event.
 - Added: the picker's words and the "switched off" refusal are in
   `LocalizationGameMaster.properties` (`gm.occupy.*`, `error.gm.occupy.off`).
-- Changed: the page a team sees while it is in the hall is simplified, in a
-  flat dark green (no gradients): only the title and a countdown ring with the
-  time left. The ring is one solid colour and turns yellow when time is running
-  low. The hall time is still only information: the desk's Visit Done unlocks
-  the phone.
-- Added: `queue.hallWarnSeconds` (default 120; 0 = never) in `sequenceTask.json`,
-  how many seconds before the end the ring and digits turn yellow. It was a fixed
-  120 before.
-- Changed: the hall colours moved from indigo to dark green. They are the
-  `hall-*` lines in `properties/theme.properties`, plus a new `hall-text`.
 
 ## v2.0.1 - 2026-10-26
 
