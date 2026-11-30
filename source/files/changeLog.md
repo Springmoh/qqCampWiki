@@ -1,5 +1,106 @@
 # Changelog
 
+## v2.0.10 - 2026-11-30
+
+Game managers can run the day's rounds and send reminders from their phone,
+and the Setup page reads and writes spreadsheets.
+
+- Added: game managers have a **Flow** tab on their own page, with one
+  button per round of today's game flow (Start round 1, Start round 2 …)
+  and End round. The rounds are still planned on the console. Game masters
+  do not see the tab.
+- Added: game managers have a **Notify** tab on their own page to send a
+  reminder or a special event card to the teams they choose, with the
+  same Title, Label and Edit message boxes as the console. Game masters do
+  not see the tab.
+- Changed: on the console's Notifications tab, the teams are chosen in a
+  pop-out (To opens it: Select all, then Done) instead of a list inside the
+  form; the field then says Everyone, the team's name or how many.
+- Added: the Setup page exports a database (the live one or the backup open
+  for editing) as an .xlsx spreadsheet with its days, checkpoints, game
+  masters, players and game flow, and imports one back. Import first lists
+  how the file differs from the open backup (new, changed, and rows not in
+  the file, plus anything it cannot use and why); nothing changes until
+  Apply, and rows missing from the file are deleted only when you tick it.
+  Passwords are never exported; a New password cell sets one.
+- Added: the special event card's small label above its title (特别活动)
+  can be changed per send in the console's edit pop-out, or for every card
+  with `usersInfo.json` `specialEvent.label`; left blank it stays 特别活动.
+- Added: a reminder can carry its own title. The console's send form has a
+  Title box for reminders; left blank, the pop-out keeps the usual heading
+  (`sequenceTask.json` `reminder.title`).
+  A reminder with a title and no message is sent too, and shows just its
+  title.
+- Fixed: on a phone, the game master pages' tab bar no longer floats part
+  way down the screen with the page showing above it when scrolling; the
+  top bar and the tabs now scroll away together.
+- Fixed: a phone that had turned notifications on could stop getting them
+  without saying so, after the camp's database was loaded from the Setup
+  page or reset, or after the phone signed in as another team. It still
+  showed "notifications enabled", but the server no longer knew the phone.
+  Every wallet and Game Stations page now re-registers the phone with the
+  team signed in.
+
+## v2.0.9 - 2026-11-30
+
+Preset game rounds, a new staff role, a special event card, and a calmer
+map and game master pages on the phone.
+
+- Added: a preset game flow for a camp day. On the console's Checkpoints
+  tab, **Game Flow** lays out round 1 to round N; click a round to open it
+  large, add checkpoints (one or all of them), drag each team onto the
+  checkpoint it goes to, drag a checkpoint by its name to reorder, or fill
+  a round by rotating the one before. Each day has its own flow, and the
+  Setup page can prepare it too. Starting a round tells every team placed
+  in it, on their phone, which checkpoint to go to now; its button opens
+  Game Stations on that checkpoint, which is ringed in orange, with the
+  round's checkpoint written under "You are here". With `checkpoint.json`
+  `gameFlow.autoCheckIn` set to true, starting a round also checks each
+  team out of where it is and into its checkpoint. The notice's words are
+  `gameFlow.title` and `gameFlow.message`.
+- Added: camp days can be added, renamed and deleted on the console's
+  Checkpoints tab (+ Day and the ⋯ beside it), not only on the Setup page.
+  The Camp Day bar now always shows.
+- Added: game managers, a new role. A game manager signs in on the game
+  master page and can pay a prize to any team on the **Wallet** tab. Once
+  the camp has a game manager, game masters have only their stations tab,
+  and prizes are paid by the managers; a camp with none works as before.
+  Game managers are made on the console's Managers tab (**Role**) or on
+  the Setup page, where they also have the days they work; a row's arrow
+  switches a game master to a game manager and back.
+- Changed: on the game master Wallet, the team is chosen from a pop-out
+  list (every team for a game manager) instead of a drop-down. A game
+  manager's pages say Game Manager.
+- Added: a special event card. In the console's Notifications tab, the
+  Type list has **Special event**: **Edit message…** opens the title and
+  rules (starting from `usersInfo.json` `specialEvent`, Special Event 2's
+  bingo rules by default) to change for that send. Players get a
+  full-screen rules card: the goal set apart, then the rules numbered one
+  per line, scrolling inside the card, closed with **明白了**, and
+  readable again from the bell. A rules card may be up to 1500 characters.
+- Changed: at a station, each question number now belongs to one team:
+  the first team to key it in. Only that team can answer it, retry it or
+  give it up; any other team keying in the same number is told it belongs
+  to another team and picks a different one. A team that switches to
+  another number before answering frees the first one.
+- Added: on the Game Stations map, the "You are here" card and the floor
+  list can each be folded down to one small button (the chevron in its
+  corner), so more of the map shows; tap the button to open it again. The
+  phone remembers which ones were folded. An open one also folds by itself
+  when you touch anything else on the page, or after 10 seconds untouched
+  (`checkpoint.json` `mapAutoFoldSeconds`, 0 = never by time).
+- Changed: the phone pages (the player's sign-in, wallet, Game Stations and
+  lock pages, the game master's pages and the event team's check-in page)
+  no longer zoom when pinched or double-tapped by accident, which used to
+  push the top bar and tabs off the screen. The floor map still zooms with
+  two fingers and its + and − buttons. The console and the station laptops
+  can still be zoomed.
+- Changed: the floor maps come from the venue's new floor plans: five
+  floors (RF, LG2, LG1, L1, L2), with level 3 gone. Stations already placed
+  keep their spots, since the new maps line up exactly with the old ones.
+- Fixed: sending a Welcome On Board card whose message was refused (too
+  long) no longer withdrew the card a team had not opened yet.
+
 ## v2.0.8 - 2026-11-29
 
 A clean-up release.
