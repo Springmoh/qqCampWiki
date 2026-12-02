@@ -4,6 +4,10 @@
 
 ## 1. 登录
 
+```{raw} html
+<video class="tutorial" controls playsinline preload="metadata" src="../raw/plan/wikiSignin.mp4"></video>
+```
+
 用 Safari（iPhone）/ Chrome（Android）打开 **game.scmcqqcamp.com**：
 
 - **组名**：你们小组的名字。（有标点符号，例：“！”的话就去掉“！”）
@@ -15,43 +19,19 @@
 
 加了以后，网站就像一个 App，点主屏幕上的 QQ Camp 图标就打开。
 
+```{raw} html
+<video class="tutorial" controls playsinline preload="metadata" src="../raw/plan/wikiHomescreen.mp4"></video>
+```
+
 `````{tabs}
 ````{tab} iPhone（Safari）
-一定要用 **Safari**（其他 browswer 打开的网页没有这个选项）。
+一定要用 **Safari**（其他 browser 打开的网页没有这个选项）。
 
 1. 按右下角的 **⋯**。
 2. 按 **分享**（Share）。
 3. 往上滑，按 **添加到主屏幕**（Add to Home Screen）。
 4. **作为网页 App 打开**（Open as Web App）保持打开，按 **添加**（Add）。
 5. 主屏幕出现 QQ Camp 图标。
-
-:::{container} shots
-```{figure} images/p-home-ios-1.png
-:width: 170px
-
-第 1 步：按 ⋯
-```
-```{figure} images/p-home-ios-2.png
-:width: 170px
-
-第 2 步：按「分享」
-```
-```{figure} images/p-home-ios-3.png
-:width: 170px
-
-第 3 步：添加到主屏幕
-```
-```{figure} images/p-home-ios-4.png
-:width: 170px
-
-第 4 步：按「添加」
-```
-```{figure} images/p-home-ios-5.png
-:width: 170px
-
-第 5 步：完成
-```
-:::
 ````
 ````{tab} Android（Chrome）
 1. 用 **Chrome** 打开 game.scmcqqcamp.com。
@@ -61,9 +41,13 @@
 ````
 `````
 
-## 3. 开通知
+## 3. 开通知和位置
 
-**请先完成步骤 3**，再从主屏幕的 QQ Camp 图标打开。
+```{raw} html
+<video class="tutorial" controls playsinline preload="metadata" src="../raw/plan/wikiPermits.mp4"></video>
+```
+
+**请先完成步骤 2**，再从主屏幕的 QQ Camp 图标打开。
 
 1. 按钱包页面最上面的 **Enable notifications**。
 2. 手机问你时选 **允许**（问位置的话也选 **允许**）。
@@ -72,6 +56,10 @@
 这步超级重要，不然收不到网站的通知。错过了提醒？按右上角的**铃铛**再看一次。
 
 ## 4. 游戏中：每一轮去哪里
+
+```{raw} html
+<video class="tutorial" controls playsinline preload="metadata" src="../raw/plan/wikiFlow.mp4"></video>
+```
 
 1. 每一轮开始，手机会跳出「**第 N 轮：请现在前往 ○○**」。
 2. 按 **好，带我去**，地图会带到那个关卡。
