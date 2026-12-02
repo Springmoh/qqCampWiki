@@ -1,113 +1,95 @@
 # 营员 Website WiKi
 
-这个 WiKi 是给营员们大概知道 Website 的主要功能，还有要怎么样去 Setup。
+Day 1 照着下面的顺序做就好。**游戏开始前，请先完成步骤 1 至 4。**
 
-:::{tip}
-可以先看教学影片：
+## 1. 登录
 
-```{raw} html
-<video class="tutorial" controls preload="metadata" src="../raw/plan/qqCampTutorial.mp4"></video>
-```
-:::
-
-:::{important}
-在游戏开始前，请先完成步骤 1 至 4
-:::
-
-## 1. 登录 Sign In
-
-用 Safari（iPhone）/ Chrome（Andriod）打开 **game.scmcqqcamp.com**，会看到登录画面：
+用 Safari（iPhone）/ Chrome（Android）打开 **game.scmcqqcamp.com**：
 
 - **组名**：你们小组的名字。
-- **组长的生日yymmdd**：例如 2008 年 3 月 15 日就是 080315。
+- **组长的生日 yymmdd**：例如 2008 年 3 月 15 日就是 080315。
 
-填好后按 **Sign In**。登不进去就找 Game Master，**不要一直乱试**：连续输错几次，帐号会被暂时锁住。
+按 **Sign In**。登不进去就找 Game Master，**不要一直乱试**：输错几次，帐号会被暂时锁住。
 
+## 2. Welcome On Board
 
-## 2. 第一次进来：提醒和 Welcome On Board
+登录后会跳出欢迎卡，按 **出发吧！**，跟着简短的 Tutorial 走。
 
-登录后可能会先跳出窗口：
+## 3. 加到主屏幕
 
-- **Welcome On Board**：欢迎卡。按 **出发吧！** 会开始一段简短的 Tutorial
-
-
-## 3. 把网站加到主屏幕
-
-加到主屏幕之后，网站就像一个 App：点主屏幕上的图标就打开，不用每次输网址。
+加了以后，网站就像一个 App，点主屏幕上的 QQ Camp 图标就打开。
 
 `````{tabs}
 ````{tab} iPhone（Safari）
-1. 用 **Safari** 打开 game.scmcqqcamp.com。
-2. 按右下角的 **⋯**，再按 **分享**（Share）。
-   如果你的 Safari 画面下方中间就有 **分享** 按钮（方框加向上箭头），直接按它。
+一定要用 **Safari**（Chrome 或微信里打开的网页没有这个选项）。
+
+1. 按右下角的 **⋯**。
+2. 按 **分享**（Share）。
 3. 往上滑，按 **添加到主屏幕**（Add to Home Screen）。
-4. **作为网页 App 打开**（Open as Web App）保持打开，按右上角的 **添加**（Add）。
-   主屏幕上就会出现 QQ Camp 的图标。
+4. **作为网页 App 打开**（Open as Web App）保持打开，按 **添加**（Add）。
+5. 主屏幕出现 QQ Camp 图标。
 
-一定要用 Safari，其他浏览器（例如 Chrome、微信里打开的网页）没有这个选项。
+:::{container} shots
+```{figure} images/p-home-ios-1.png
+:width: 170px
 
+第 1 步：按 ⋯
+```
+```{figure} images/p-home-ios-2.png
+:width: 170px
+
+第 2 步：按「分享」
+```
+```{figure} images/p-home-ios-3.png
+:width: 170px
+
+第 3 步：添加到主屏幕
+```
+```{figure} images/p-home-ios-4.png
+:width: 170px
+
+第 4 步：按「添加」
+```
+```{figure} images/p-home-ios-5.png
+:width: 170px
+
+第 5 步：完成
+```
+:::
 ````
 ````{tab} Android（Chrome）
 1. 用 **Chrome** 打开 game.scmcqqcamp.com。
 2. 按右上角的 **⋮**（三个点）。
 3. 按 **添加到主屏幕**（有些手机写 **安装应用**）。
-4. 按 **添加**。主屏幕上就会出现 QQ Camp 的图标。
+4. 按 **添加**，主屏幕就会出现 QQ Camp 图标。
 ````
 `````
 
-## 4. 通知：Enable notifications 和铃铛
+## 4. 开通知
 
-### Enable notifications
+**请先完成步骤 3**，再从主屏幕的 QQ Camp 图标打开。
 
-:::{important}
-请先完成步骤 3
-:::
+1. 按钱包页面最上面的 **Enable notifications**。
+2. 手机问你时选 **允许**（问位置的话也选 **允许**）。
+3. 按钮变成 **Notifications enabled** 就好了。
 
-这步超级超级重要，完成后你才能收到这个 Website 的 Notification
+这步超级重要，不然收不到网站的通知。错过了提醒？按右上角的**铃铛**再看一次。
 
-1. 按 **Enable notifications** 
-2. 手机问你时选 **允许**。
+## 5. 游戏中：每一轮去哪里
 
-## 5. CheckIn 和 CheckOut 
+1. 每一轮开始，手机会跳出「**第 N 轮：请现在前往 ○○**」。
+2. 按 **好，带我去**，地图会带到那个关卡（外面有一圈橘色）。
+3. 到了就 **Check In**：
+   - **NFC**（首选）：Android 按分页右边的 **NFC** 按钮，手机背面贴近标签；iPhone 不用按按钮，把手机**顶部**靠近标签，点跳出来的通知。
+   - **QR**：NFC 用不了，就请站长给你 QR，用手机相机扫。
+4. 玩完 **Check Out**：再 tag 一次同一张 NFC / 扫同一个 QR，或按手机上的 **Check Out**。
 
-:::{note}
-有两种方式 check in：NFC（首选）或者 QR（手机没有 NFC 功能的话）
-:::
+## 规则
 
-站点会有一张 **NFC 标签**。如果 NFC 用不了的话，就叫站长 Provide **QR** 给你
-
-- **Check In**：用手机相机扫 QR，或 tag NFC 标签。
-- **Check Out**：再扫一次同一个 QR / tag 同一张 NFC，或按 手机上的 **Check Out**。
-
-### 游戏流程：第 N 轮去哪里
-
-营会有排好游戏流程的那一天，每一轮开始时手机会跳出「**第 N 轮：请现在前往 ○○**」。
-按 **好，带我去**，就会打开 Game Stations，地图直接带到那个关卡（外面有一圈**橘色**），
-「You are here」下面也会写着这一轮要去哪里。到了就照平常 Check In（有时候系统会直接帮你打卡）。
-
-### 用 NFC
-
-`````{tabs}
-````{tab} Android（Chrome）
-1. 用 **Chrome** 打开网站（要用 https 的 game.scmcqqcamp.com），手机设定里的 **NFC 要打开**。
-2. 按分页右边的 **NFC** 按钮，会跳出一个读卡动画。
-3. 把手机背面贴近关卡的 NFC 标签，读到后会自动 Check In（已经在这一关就会 Check Out）。
-4. 不用了按右上角的 **×** 关掉。
-
-第一次 Chrome 会问能不能用 NFC，请选 **允许**。如果看到「NFC 权限被拒绝了」，到 Chrome 的网站设置里允许 NFC 再按一次。
-````
-````{tab} iPhone
-iPhone 不让网页读 NFC，所以 **不用按任何按钮**：
-
-1. 解锁 iPhone，把手机**顶部**靠近关卡的 NFC 标签。
-2. 画面上方会跳出一个通知，点一下。
-3. Safari 会打开链接，帮你 Check In（或 Check Out）。
-
-第一次需要在 Safari 登录一次。按网站上的 NFC 按钮只会显示这段说明。
-````
-`````
+1. **先确认收到奖励，再离开**：在 QQ-TNG 的转帐记录看到那一笔奖励，再 Check Out。
+2. **转出去的钱收不回来**：转钱之前，看清楚对方的组名和金额。
+3. **跳出「需要清除缓存」，就按「好」**：画面会自己重新载入，帐号和钱包都不会受影响。
 
 :::{note}
 有任何疑问可以联系：毛念竣 01131556877
 :::
-

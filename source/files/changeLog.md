@@ -31,6 +31,52 @@ and the Setup page reads and writes spreadsheets.
   (`sequenceTask.json` `reminder.title`).
   A reminder with a title and no message is sent too, and shows just its
   title.
+- Added (beta): a player can see where they are on the Game Stations map.
+  A new arrow button shows a blue dot from the phone's own GPS, with a ring
+  as wide as the reading's accuracy. The position is worked out on the
+  phone and never sent to the server. No dot is drawn off the map or when
+  the GPS is too vague (`checkpoint.json` `mapLocationBeta.maxAccuracyMeters`,
+  default 50 m); a line at the top of the map then says "low GPS signal",
+  or "no GPS access" when the phone refuses the location, in the browser
+  or in the app added to the home screen. Where the location is already
+  allowed, and in the home-screen app (which asks for it itself), the dot
+  starts on its own; a player who switched it off keeps it off. The button
+  appears only after the Setup page's new **Map Location (Beta)** block
+  has at least two points recorded: at each, read the GPS standing on a
+  spot, then click that spot on any floor map. More points make the map
+  more accurate: **Add Point** adds as many as you like, and each can be
+  deleted (the later ones move up a number). From the third point on, each
+  shows how far it is from the others' agreement, in red past
+  `checkpoint.json` `mapLocationBeta.pointWarnMeters` (default 7 m), on the
+  map too: that is the one to take again. **Try It Here** checks it on the
+  spot. Switch it off with `checkpoint.json` `mapLocationBeta.enabled: false`.
+- Added (beta): the console has a **Map (Beta)** tab to see the map
+  location points on the floor map and add, record again or delete them
+  during the camp; players see the change at once, and every change is in the audit
+  log.
+- Added: the console can now make three edits during the camp that used to
+  need the Setup page. Game Masters has a **Days they work** column, plus a
+  **Not working today** list to bring someone back for today. A checkpoint's
+  row panel has **Name and note**. A team's row panel on Players has
+  **Team name**, which keeps their password, wallet, marks and sign-in
+  lockout. Every edit is in the audit log. The new column is
+  `days` in `systemHealth.json` `console.tableColumns.gamemasters`.
+- Changed: the map location points are now placed on a floor map you can
+  zoom (pinch, scroll or +), the same map as the players' Game Stations
+  page, with the points numbered on it.
+- Changed: the Setup page is laid out afresh. The bar under the top names
+  the database being edited and opens a Databases pop-out (the live one,
+  New Empty Camp and every backup). Export .xlsx, Import .xlsx and Clear
+  Play History moved behind ⋯ beside Load Into Live. An open database shows
+  as tabs: Checkpoints (days and stations), Game Masters, Players and
+  Map (Beta).
+- Changed: when the camp uses the map location, a player's **Enable
+  notifications** also asks for the phone's location. The button says
+  "Notifications enabled" only once both are allowed; until then a tap asks
+  again for whichever is missing.
+- Changed: the Setup page also accepts saves when it is opened through an
+  https address (for example `tailscale serve`), which a phone needs before
+  it lets a page read the GPS.
 - Fixed: on a phone, the game master pages' tab bar no longer floats part
   way down the screen with the page showing above it when scrolling; the
   top bar and the tabs now scroll away together.
