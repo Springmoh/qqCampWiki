@@ -54,6 +54,10 @@ and the Setup page reads and writes spreadsheets.
   location points on the floor map and add, record again or delete them
   during the camp; players see the change at once, and every change is in the audit
   log.
+- Added: `checkpoint.json` `checkInOutHide` (default false) hides the
+  player's own check-in and check-out buttons: the NFC button and the Game
+  Stations page's Check Out. Scanning a station's QR or NFC tag still checks
+  in and out.
 - Added: the console can now make three edits during the camp that used to
   need the Setup page. Game Masters has a **Days they work** column, plus a
   **Not working today** list to bring someone back for today. A checkpoint's
