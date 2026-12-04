@@ -5,6 +5,11 @@
 Game managers can run the day's rounds and send reminders from their phone,
 and the Setup page reads and writes spreadsheets.
 
+- Changed: **End round** now checks every team out of every checkpoint
+  (`checkpoint.json` `gameFlow.checkOutOnEnd`, on by default; switch it
+  off to leave teams where they are).
+- Fixed: after End round the Game Stations page drops its "go to" line and
+  the station's ring without a reload.
 - Added: game managers have a **Flow** tab on their own page, with one
   button per round of today's game flow (Start round 1, Start round 2 …)
   and End round. The rounds are still planned on the console. Game masters
